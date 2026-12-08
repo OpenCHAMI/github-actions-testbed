@@ -26,9 +26,14 @@ jobs:
       packages: write      # image push, container provenance
       id-token: write      # Sigstore signing (attest-build-provenance)
       attestations: write  # build provenance attestations
-    uses: OpenCHAMI/github-actions/.github/workflows/build-release-goreleaser.yml@1c84ed734369d9a454e1b8443147fa738fadd648 # github-actions under test (seantronsen/feat/release-attestation)
+    uses: OpenCHAMI/github-actions/.github/workflows/build-release-goreleaser.yml@1d0587ff4f06e69310abc9605e37aa44cfb4913c # github-actions under test (seantronsen/feat/airgap-image-packages)
     with:
       go-version-file: go.mod
+      # Releases also get an rpm and a deb per image and platform carrying the
+      # image (testbed and testbed-alt), for air-gapped installs.
+      airgap: true
+      airgap-maintainer: "Sean Tronsen <sean.tronsen@gmail.com>"
+      airgap-license: MIT
 
   trivy:
     # Scans the images named in .goreleaser.yaml (testbed and testbed-alt) at
