@@ -26,7 +26,7 @@ jobs:
       packages: write      # image push, container provenance
       id-token: write      # Sigstore signing (attest-build-provenance)
       attestations: write  # build provenance attestations
-    uses: OpenCHAMI/github-actions/.github/workflows/build-release-goreleaser.yml@1c84ed734369d9a454e1b8443147fa738fadd648 # github-actions under test (seantronsen/feat/release-attestation)
+    uses: OpenCHAMI/github-actions/.github/workflows/build-release-goreleaser.yml@ffe50a265d37d818435fd08a0e52149ff23a04f1 # github-actions under test (seantronsen/fix/goreleaser-current-tag)
     with:
       go-version-file: go.mod
 
