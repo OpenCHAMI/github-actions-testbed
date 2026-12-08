@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   goreleaser:
-    uses: OpenCHAMI/github-actions/.github/workflows/build-check-goreleaser.yml@1c84ed734369d9a454e1b8443147fa738fadd648 # github-actions under test (seantronsen/feat/release-attestation)
+    uses: OpenCHAMI/github-actions/.github/workflows/build-check-goreleaser.yml@7a9a45f3490e816ea1eff42d6b8cff413578c1b5 # github-actions under test (seantronsen/feat/goreleaser-sbom)
     with:
       go-version-file: go.mod
 
