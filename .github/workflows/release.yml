@@ -80,7 +80,7 @@ jobs:
     needs: sign
     permissions:
       contents: write   # edit the draft GitHub Release and upload files
-    uses: OpenCHAMI/github-actions/.github/workflows/release-modify.yml@1c84ed734369d9a454e1b8443147fa738fadd648 # github-actions under test (seantronsen/feat/release-attestation)
+    uses: OpenCHAMI/github-actions/.github/workflows/release-modify.yml@8c89b666b64a79f6d5a5394eea7df99d6b0b07d4 # github-actions under test (seantronsen/fix/release-modify-partial-upload)
     with:
       notes: |
         ${{ needs.sign.outputs.release-notes }}
