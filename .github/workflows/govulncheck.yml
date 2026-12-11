@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   check:
-    uses: OpenCHAMI/github-actions/.github/workflows/govulncheck.yml@1440ecd58272d5cf192255ac254e6d1b2cffcefe # github-actions under test (seantronsen/fix/fork-pr-workflows)
+    uses: OpenCHAMI/github-actions/.github/workflows/govulncheck.yml@71a5a405be0361b41ca49221a5fcd7a6456f29cd # github-actions under test (seantronsen/fix/govulncheck-pr-scope)
     permissions:
       contents: read          # baseline for checkout
       security-events: write  # SARIF upload to GHAS
