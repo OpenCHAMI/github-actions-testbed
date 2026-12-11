@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    uses: OpenCHAMI/github-actions/.github/workflows/dependency-review.yml@1c84ed734369d9a454e1b8443147fa738fadd648 # github-actions under test (seantronsen/feat/release-attestation)
+    uses: OpenCHAMI/github-actions/.github/workflows/dependency-review.yml@1440ecd58272d5cf192255ac254e6d1b2cffcefe # github-actions under test (seantronsen/fix/fork-pr-workflows)
     permissions:
       contents: read        # baseline for checkout
       pull-requests: write  # summary comment on the PR

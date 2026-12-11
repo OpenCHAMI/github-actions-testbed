@@ -42,6 +42,14 @@ archives:
 checksum:
   name_template: checksums.txt
 
+# SBOMs (SPDX JSON, via syft, which the workflows install), one per archive and
+# per package, attached to the release and listed in checksums.txt.
+sboms:
+  - id: archives
+    artifacts: archive
+  - id: packages
+    artifacts: package
+
 dockers_v2:
   - id: testbed
     ids: [testbed]
@@ -50,9 +58,9 @@ dockers_v2:
       - ghcr.io/openchami/github-actions-testbed
     tags:
       - "{{ .Tag }}"                                   # vX.Y.Z or pr-N
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}{{ .Major }}.{{ .Minor }}{{ end }}'
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}{{ .Major }}{{ end }}'
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}latest{{ end }}'
+      - '{{ if eq .Env.IS_LATEST_MINOR "true" }}{{ .Major }}.{{ .Minor }}{{ end }}'
+      - '{{ if eq .Env.IS_LATEST_MAJOR "true" }}{{ .Major }}{{ end }}'
+      - '{{ if eq .Env.IS_LATEST "true" }}latest{{ end }}'
     platforms:
       - linux/amd64
       - linux/arm64
@@ -71,9 +79,9 @@ dockers_v2:
       - ghcr.io/openchami/github-actions-testbed-alt
     tags:
       - "{{ .Tag }}"                                   # vX.Y.Z or pr-N
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}{{ .Major }}.{{ .Minor }}{{ end }}'
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}{{ .Major }}{{ end }}'
-      - '{{ if ne .Env.IS_PR_BUILD "true" }}latest{{ end }}'
+      - '{{ if eq .Env.IS_LATEST_MINOR "true" }}{{ .Major }}.{{ .Minor }}{{ end }}'
+      - '{{ if eq .Env.IS_LATEST_MAJOR "true" }}{{ .Major }}{{ end }}'
+      - '{{ if eq .Env.IS_LATEST "true" }}latest{{ end }}'
     platforms:
       - linux/amd64
       - linux/arm64
